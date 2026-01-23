@@ -732,8 +732,10 @@ body.light-mode .names {
 <div class="start" id="start">CLICK TO START MISSION</div>
 <div class="intro">⚡ ARMING SYSTEM ⚡</div>
 
-<audio id="shotgun" src="https://assets.mixkit.co/active_storage/sfx/1470/1470-preview.mp3"></audio>
+<!-- <audio id="shotgun" src="https://assets.mixkit.co/active_storage/sfx/1470/1470-preview.mp3"></audio> -->
 <audio id="beepSound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" preload="auto"></audio>
+<audio id="shotgun" src="https://cdn.pixabay.com/audio/2023/08/25/audio_e66eb98dbf.mp3" preload="auto"></audio>
+<audio id="lasergun" src="https://cdn.pixabay.com/audio/2022/03/24/audio_b07b3c0e5e.mp3" preload="auto"></audio>
 
 <div class="header-section">
   <div class="rank-badge">🎖️ ELITE SQUAD</div>
@@ -793,6 +795,7 @@ const mashBullets = document.getElementById("mashBullets");
 const mashLabel = document.getElementById("mashLabel");
 
 const beepSound = document.getElementById("beepSound");
+const laserSound = document.getElementById("lasergun");
 let lastBeepSecond = null;
 
 // Theme Toggle
@@ -819,7 +822,7 @@ names.innerText = [
   "شمس",
   "عبدالرحمن المتجوز",
   "عبدالكريم",
-  "مروان حسين",
+  "مروان دكستر",
   "يوسف ذكرى",
   "الشيكاره",
   "اوس اوس",
@@ -851,6 +854,7 @@ function renderBullets(container, total, bulletsOn, color) {
     b.style.boxShadow = `0 0 8px ${color}, inset 0 -2px 3px rgba(0, 0, 0, 0.3)`;
     if (i >= bulletsOn) {
       b.classList.add("empty");
+      // laserSound.play();
     }
     container.appendChild(b);
   }
@@ -884,6 +888,11 @@ function update() {
   } else {
     lastBeepSecond = null;
   }
+  if(secs === 0){
+    laserSound.play();
+
+  }
+  
   
   const ra7aNumber = Math.floor(days / 7);
   ra7aCount.textContent = ra7aNumber;
