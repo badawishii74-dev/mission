@@ -744,7 +744,7 @@ body.light-mode .names {
 <div class="header-section">
   <div class="rank-badge">🎖️ ELITE SQUAD</div>
   <div class="title">دفعة 1/6/2026</div>
-  <div class="subtitle">كام شهر يا ميري وتشوفلك عسكري غيري</div>
+  <div class="subtitle">كام يوم يا ميري وتشوفلك عسكري غيري</div>
 </div>
 
 <div class="countdown-wrapper">
@@ -870,8 +870,7 @@ function adjustColor(color, amount) {
 }
 
 function renderAmmo(totalDays, seconds) {
-  const totalBullets = Math.min(60, totalDays);
-  renderBullets(ammoDiv, totalBullets, seconds, "#ff6b35");
+  renderBullets(ammoDiv, 60, seconds, "#ff6b35");
 }
 
 function update() {
